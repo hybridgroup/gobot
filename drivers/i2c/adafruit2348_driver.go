@@ -2,6 +2,7 @@ package i2c
 
 import (
 	"errors"
+	"fmt"
 	"log"
 	"sync"
 	"time"
@@ -124,9 +125,15 @@ func NewAdafruit2348Driver(c Connector, options ...func(Config)) *Adafruit2348Dr
 	return d
 }
 
-// SetDCMotorSpeed will set the appropriate pins to run the specified DC motor for the given speed.
+// SetDCMotorSpeed will set the appropriate pins to run the specified DC motor for the given speed. Given values can
+// range from 0..255 and will be multiplied by 16 afterwards to use the range 0-4095 (12 bit) of the underlying driver.
 func (d *Adafruit2348Driver) SetDCMotorSpeed(dcMotor int, speed int32) error {
-	return d.SetPWM(int(d.dcMotors[dcMotor].pwmPin), 0, uint16(speed*16)) //nolint:gosec // TODO: fix later
+	v := speed * 16
+	if v < 0 || v > 4095 {
+		return fmt.Errorf("the speed value %d is out of range 0..255", speed)
+	}
+
+	return d.SetPWM(int(d.dcMotors[dcMotor].pwmPin), 0, uint16(v))
 }
 
 // RunDCMotor will set the appropriate pins to run the specified DC motor for the given direction.

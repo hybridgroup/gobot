@@ -80,7 +80,7 @@ func TestAdafruit2327SetServoMotorPulse(t *testing.T) {
 	const (
 		channel byte  = 7
 		on      int32 = 1234
-		off     int32 = 4321
+		off     int32 = 4095
 	)
 	// act
 	err := d.SetServoMotorPulse(channel, on, off)
@@ -98,7 +98,7 @@ func TestAdafruit2327SetServoMotorPulseError(t *testing.T) {
 	const (
 		channel byte  = 7
 		on      int32 = 1234
-		off     int32 = 4321
+		off     int32 = 4095
 	)
 	// act & assert
 	require.ErrorContains(t, d.SetServoMotorPulse(channel, on, off), "write error")

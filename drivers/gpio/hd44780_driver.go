@@ -423,8 +423,8 @@ func (d *HD44780Driver) CreateChar(pos int, charMap [8]byte) error {
 		return err
 	}
 
-	for i := range charMap {
-		if err := d.writeChar(int(charMap[i])); err != nil {
+	for _, val := range charMap {
+		if err := d.writeChar(int(val)); err != nil {
 			return err
 		}
 	}

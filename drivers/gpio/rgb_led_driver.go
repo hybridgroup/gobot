@@ -40,9 +40,9 @@ func NewRgbLedDriver(a PwmWriter, redPin string, greenPin string, bluePin string
 
 	//nolint:forcetypeassert // ok here
 	d.AddCommand("SetRGB", func(params map[string]any) any {
-		r := byte(params["r"].(int))
-		g := byte(params["g"].(int))
-		b := byte(params["b"].(int))
+		r := gobot.IntToByte(params["r"].(int))
+		g := gobot.IntToByte(params["g"].(int))
+		b := gobot.IntToByte(params["b"].(int))
 		return d.SetRGB(r, g, b)
 	})
 

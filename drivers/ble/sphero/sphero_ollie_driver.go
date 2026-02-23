@@ -98,6 +98,10 @@ func newOllieBaseDriver(
 
 // SetTXPower sets transmit level
 func (d *OllieDriver) SetTXPower(level int) error {
+	if level < 0 || level > 255 {
+		return fmt.Errorf("TX power level %d is out of range 0..255", level)
+	}
+
 	buf := []byte{byte(level)}
 
 	if err := d.Adaptor().WriteCharacteristic(txPowerChara, buf); err != nil {

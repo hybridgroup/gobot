@@ -35,17 +35,17 @@ func NewDirectPinDriver(a gobot.Connection, pin string, opts ...any) *DirectPinD
 	//nolint:forcetypeassert // ok here
 	d.AddCommand("DigitalWrite", func(params map[string]any) any {
 		level, _ := strconv.Atoi(params["level"].(string))
-		return d.DigitalWrite(byte(level))
+		return d.DigitalWrite(gobot.IntToByte(level))
 	})
 	//nolint:forcetypeassert // ok here
 	d.AddCommand("PwmWrite", func(params map[string]any) any {
 		level, _ := strconv.Atoi(params["level"].(string))
-		return d.PwmWrite(byte(level))
+		return d.PwmWrite(gobot.IntToByte(level))
 	})
 	//nolint:forcetypeassert // ok here
 	d.AddCommand("ServoWrite", func(params map[string]any) any {
 		level, _ := strconv.Atoi(params["level"].(string))
-		return d.ServoWrite(byte(level))
+		return d.ServoWrite(gobot.IntToByte(level))
 	})
 
 	return d

@@ -54,14 +54,16 @@ const (
 	ssd1306ChargePumpSetting = 0x8D
 )
 
-// DisplayBuffer represents the display buffer intermediate memory
+// DisplayBuffer represents the display buffer intermediate memory.
 type DisplayBuffer struct {
-	width, height, pageSize int
-	buffer                  []byte
+	width    byte
+	height   byte
+	pageSize byte
+	buffer   []byte
 }
 
 // NewDisplayBuffer creates a new DisplayBuffer
-func NewDisplayBuffer(width, height, pageSize int) *DisplayBuffer {
+func NewDisplayBuffer(width, height, pageSize byte) *DisplayBuffer {
 	d := &DisplayBuffer{
 		width:    width,
 		height:   height,
@@ -73,17 +75,17 @@ func NewDisplayBuffer(width, height, pageSize int) *DisplayBuffer {
 
 // Size returns the memory size of the display buffer
 func (d *DisplayBuffer) Size() int {
-	return (d.width * d.height) / d.pageSize
+	return int(d.width) * int(d.height) / int(d.pageSize)
 }
 
-// Clear the contents of the display buffer
+// Clear the contents of the display buffer.
 func (d *DisplayBuffer) Clear() {
 	d.buffer = make([]byte, d.Size())
 }
 
 // SetPixel sets the x, y pixel with c color
 func (d *DisplayBuffer) SetPixel(x, y, c int) {
-	idx := x + (y/d.pageSize)*d.width
+	idx := x + (y/int(d.pageSize))*int(d.width)
 	bit := uint(y) % uint(d.pageSize)
 	if c == 0 {
 		d.buffer[idx] &= ^(1 << bit)
@@ -103,12 +105,12 @@ type SSD1306Driver struct {
 
 	dcDriver      *gpio.DirectPinDriver
 	rstDriver     *gpio.DirectPinDriver
-	pageSize      int
-	DisplayWidth  int
-	DisplayHeight int
-	DCPin         string
-	RSTPin        string
-	ExternalVcc   bool
+	pageSize      byte
+	displayWidth  byte
+	displayHeight byte
+	dcPin         string
+	rstPin        string
+	externalVcc   bool
 	buffer        *DisplayBuffer
 }
 
@@ -138,11 +140,11 @@ func NewSSD1306Driver(a gobot.Adaptor, options ...func(Config)) *SSD1306Driver {
 	}
 	d := &SSD1306Driver{
 		Driver:        NewDriver(b, "SSD1306"),
-		DisplayWidth:  ssd1306Width,
-		DisplayHeight: ssd1306Height,
-		DCPin:         ssd1306DcPin,
-		RSTPin:        ssd1306RstPin,
-		ExternalVcc:   ssd1306ExternalVcc,
+		displayWidth:  ssd1306Width,
+		displayHeight: ssd1306Height,
+		dcPin:         ssd1306DcPin,
+		rstPin:        ssd1306RstPin,
+		externalVcc:   ssd1306ExternalVcc,
 	}
 	d.afterStart = d.initialize
 	d.beforeHalt = d.shutdown
@@ -150,10 +152,12 @@ func NewSSD1306Driver(a gobot.Adaptor, options ...func(Config)) *SSD1306Driver {
 	for _, option := range options {
 		option(d)
 	}
-	d.dcDriver = gpio.NewDirectPinDriver(a, d.DCPin)
-	d.rstDriver = gpio.NewDirectPinDriver(a, d.RSTPin)
-	d.pageSize = d.DisplayHeight / 8
-	d.buffer = NewDisplayBuffer(d.DisplayWidth, d.DisplayHeight, d.pageSize)
+
+	d.dcDriver = gpio.NewDirectPinDriver(a, d.dcPin)
+	d.rstDriver = gpio.NewDirectPinDriver(a, d.rstPin)
+	d.pageSize = d.displayHeight / 8
+	d.buffer = NewDisplayBuffer(d.displayWidth, d.displayHeight, d.pageSize)
+
 	d.AddCommand("Display", func(_ map[string]any) any {
 		err := d.Display()
 		return map[string]any{"err": err}
@@ -192,7 +196,7 @@ func WithDisplayWidth(val int) func(Config) {
 	return func(c Config) {
 		d, ok := c.(*SSD1306Driver)
 		if ok {
-			d.DisplayWidth = val
+			d.displayWidth = gobot.IntToByte(val)
 		} else {
 			panic("unable to set display width for ssd1306")
 		}
@@ -204,7 +208,7 @@ func WithDisplayHeight(val int) func(Config) {
 	return func(c Config) {
 		d, ok := c.(*SSD1306Driver)
 		if ok {
-			d.DisplayHeight = val
+			d.displayHeight = gobot.IntToByte(val)
 		} else {
 			panic("unable to set display height for ssd1306")
 		}
@@ -216,7 +220,7 @@ func WithDCPin(val string) func(Config) {
 	return func(c Config) {
 		d, ok := c.(*SSD1306Driver)
 		if ok {
-			d.DCPin = val
+			d.dcPin = val
 		} else {
 			panic("unable to set dc pin for ssd1306")
 		}
@@ -228,7 +232,7 @@ func WithRstPin(val string) func(Config) {
 	return func(c Config) {
 		d, ok := c.(*SSD1306Driver)
 		if ok {
-			d.RSTPin = val
+			d.rstPin = val
 		} else {
 			panic("unable to set rst pin for ssd1306")
 		}
@@ -240,9 +244,9 @@ func WithExternalVCC(val bool) func(Config) {
 	return func(c Config) {
 		d, ok := c.(*SSD1306Driver)
 		if ok {
-			d.ExternalVcc = val
+			d.externalVcc = val
 		} else {
-			panic("unable to set rst pin for ssd1306")
+			panic("unable to set externalVCC pin for ssd1306")
 		}
 	}
 }
@@ -306,8 +310,7 @@ func (d *SSD1306Driver) Display() error {
 	if err := d.command(0); err != nil {
 		return err
 	}
-	//nolint:gosec // TODO: fix later
-	if err := d.command(uint8(d.DisplayWidth) - 1); err != nil {
+	if err := d.command(d.displayWidth - 1); err != nil {
 		return err
 	}
 	if err := d.command(ssd1306PageAddr); err != nil {
@@ -316,8 +319,7 @@ func (d *SSD1306Driver) Display() error {
 	if err := d.command(0); err != nil {
 		return err
 	}
-	//nolint:gosec // TODO: fix later
-	if err := d.command(uint8(d.pageSize) - 1); err != nil {
+	if err := d.command(d.pageSize - 1); err != nil {
 		return err
 	}
 	if err := d.dcDriver.DigitalWrite(1); err != nil {
@@ -328,7 +330,7 @@ func (d *SSD1306Driver) Display() error {
 
 // ShowImage takes a standard Go image and shows it on the display in monochrome.
 func (d *SSD1306Driver) ShowImage(img image.Image) error {
-	if img.Bounds().Dx() != d.DisplayWidth || img.Bounds().Dy() != d.DisplayHeight {
+	if img.Bounds().Dx() != int(d.displayWidth) || img.Bounds().Dy() != int(d.displayHeight) {
 		return fmt.Errorf("image must match the display width and height")
 	}
 
@@ -362,7 +364,7 @@ func (d *SSD1306Driver) initialize() error {
 	if err := d.command(ssd1306SetDisplayClock); err != nil {
 		return err
 	}
-	if d.DisplayHeight == 16 {
+	if d.displayHeight == 16 {
 		if err := d.command(0x60); err != nil {
 			return err
 		}
@@ -374,8 +376,7 @@ func (d *SSD1306Driver) initialize() error {
 	if err := d.command(ssd1306SetMultiplexRatio); err != nil {
 		return err
 	}
-	//nolint:gosec // TODO: fix later
-	if err := d.command(uint8(d.DisplayHeight) - 1); err != nil {
+	if err := d.command(d.displayHeight - 1); err != nil {
 		return err
 	}
 	if err := d.command(ssd1306SetDisplayOffset); err != nil {
@@ -393,7 +394,7 @@ func (d *SSD1306Driver) initialize() error {
 	if err := d.command(ssd1306ChargePumpSetting); err != nil {
 		return err
 	}
-	if d.ExternalVcc {
+	if d.externalVcc {
 		if err := d.command(0x10); err != nil {
 			return err
 		}
@@ -420,7 +421,7 @@ func (d *SSD1306Driver) initialize() error {
 	if err := d.command(ssd1306SetComPins); err != nil {
 		return err
 	}
-	if d.DisplayHeight == 64 {
+	if d.displayHeight == 64 {
 		if err := d.command(0x12); err != nil {
 			return err
 		}
@@ -432,8 +433,8 @@ func (d *SSD1306Driver) initialize() error {
 	if err := d.command(ssd1306SetContrast); err != nil {
 		return err
 	}
-	if d.DisplayHeight == 64 {
-		if d.ExternalVcc {
+	if d.displayHeight == 64 {
+		if d.externalVcc {
 			if err := d.command(0x9F); err != nil {
 				return err
 			}
@@ -450,7 +451,7 @@ func (d *SSD1306Driver) initialize() error {
 	if err := d.command(ssd1306SetPrechargePeriod); err != nil {
 		return err
 	}
-	if d.ExternalVcc {
+	if d.externalVcc {
 		if err := d.command(0x22); err != nil {
 			return err
 		}

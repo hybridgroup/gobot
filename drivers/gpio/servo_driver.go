@@ -58,17 +58,17 @@ func (d *ServoDriver) Move(angle uint8) error {
 	return d.servoWrite(d.driverCfg.pin, angle)
 }
 
-// Min sets the servo to it's minimum position
+// ToMin sets the servo to it's minimum position
 func (d *ServoDriver) ToMin() error {
 	return d.Move(0)
 }
 
-// Center sets the servo to it's center position
+// ToCenter sets the servo to it's center position
 func (d *ServoDriver) ToCenter() error {
 	return d.Move(90)
 }
 
-// Max sets the servo to its maximum position
+// ToMax sets the servo to its maximum position
 func (d *ServoDriver) ToMax() error {
 	return d.Move(180)
 }

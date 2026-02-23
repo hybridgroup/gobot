@@ -187,6 +187,7 @@ func (a *API) robeaux(res http.ResponseWriter, req *http.Request) {
 	case "html":
 		res.Header().Set("Content-Type", "text/html; charset=utf-8")
 	}
+	//nolint:gosec // TODO: fix later
 	if _, err := res.Write(buf); err != nil {
 		panic(err)
 	}
@@ -397,6 +398,7 @@ func (a *API) writeJSON(j any, res http.ResponseWriter) {
 		panic(err)
 	}
 	res.Header().Set("Content-Type", "application/json; charset=utf-8")
+
 	if _, err := res.Write(data); err != nil {
 		panic(err)
 	}

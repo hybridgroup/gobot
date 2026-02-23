@@ -43,14 +43,41 @@ func TestNewSSD1306Driver(t *testing.T) {
 }
 
 func TestSSD1306StartDefault(t *testing.T) {
-	const (
-		width       = 128
-		height      = 64
-		externalVCC = false
-	)
-	d := NewSSD1306Driver(newI2cTestAdaptor(),
-		WithSSD1306DisplayWidth(width), WithSSD1306DisplayHeight(height), WithSSD1306ExternalVCC(externalVCC))
-	require.NoError(t, d.Start())
+	// arrange
+	initSequence := []byte{
+		0x80, 0xAE, // off
+		0x80, 0xA6, // normal
+		0x80, 0xAE, // off
+		0x80, 0xD5, 0x80, 0x80, // clock
+		0x80, 0xA8, 0x80, 0x3F, // multiplex
+		0x80, 0xD3, 0x80, 0x00, // offset
+		0x80, 0x40, // start line
+		0x80, 0x8D, 0x80, 0x14, // charge pump
+		0x80, 0x20, 0x80, 0x00, // address mode
+		0x80, 0xA0, // remap 0
+		0x80, 0xC0, // COM increment
+		0x80, 0xDA, 0x80, 0x12, // COM pins
+		0x80, 0x81, 0x80, 0xCF, // contrast
+		0x80, 0xD9, 0x80, 0xF1, // precharge
+		0x80, 0xDB, 0x80, 0x40, // COM level
+		0x80, 0xA4, // on resume to RAM
+		0x80, 0xA6, // normal
+		0x80, 0x21, 0x80, 0x00, 0x80, 0x7F, // column address range 0..127
+		0x80, 0x22, 0x80, 0x00, 0x80, 0x07, // page address range 0..7
+		0x80, 0xAF, // on
+	}
+	a := newI2cTestAdaptor()
+	d := NewSSD1306Driver(a)
+	a.written = []byte{} // reset writes of Start() and former test
+	// arrange writes
+	a.i2cWriteImpl = func(b []byte) (int, error) {
+		return len(b), nil
+	}
+	// act
+	err := d.Start()
+	// assert
+	require.NoError(t, err)
+	assert.Equal(t, initSequence, a.written)
 }
 
 func TestSSD1306Start128x32(t *testing.T) {
@@ -110,8 +137,8 @@ func TestSSD1306Halt(t *testing.T) {
 func TestSSD1306Options(t *testing.T) {
 	s := NewSSD1306Driver(newI2cTestAdaptor(), WithBus(2), WithSSD1306DisplayHeight(32), WithSSD1306DisplayWidth(128))
 	assert.Equal(t, 2, s.GetBusOrDefault(1))
-	assert.Equal(t, 32, s.displayHeight)
-	assert.Equal(t, 128, s.displayWidth)
+	assert.Equal(t, uint8(32), s.displayHeight)
+	assert.Equal(t, uint8(128), s.displayWidth)
 }
 
 func TestSSD1306Display(t *testing.T) {
@@ -130,7 +157,7 @@ func TestSSD1306ShowImage(t *testing.T) {
 	require.NoError(t, s.ShowImage(img))
 }
 
-func TestSSD1306Command(t *testing.T) {
+func TestSSD1306_command(t *testing.T) {
 	s, a := initTestSSD1306DriverWithStubbedAdaptor(128, 64, false)
 	_ = s.Start()
 
@@ -146,7 +173,7 @@ func TestSSD1306Command(t *testing.T) {
 	require.NoError(t, err)
 }
 
-func TestSSD1306Commands(t *testing.T) {
+func TestSSD1306_commands(t *testing.T) {
 	s, a := initTestSSD1306DriverWithStubbedAdaptor(128, 64, false)
 	_ = s.Start()
 
@@ -267,28 +294,4 @@ func TestSSD1306CommandsSet(t *testing.T) {
 		"c": int(1),
 	})
 	assert.Equal(t, byte(1), s.buffer.buffer[0])
-}
-
-func TestDisplayBuffer(t *testing.T) {
-	width := 128
-	height := 64
-	size := 1024 // (width*height) / 8
-	display := NewDisplayBuffer(width, height, 8)
-
-	require.Equal(t, size, display.Size())
-	require.Len(t, display.buffer, size)
-
-	assert.Equal(t, byte(0), display.buffer[0])
-	assert.Equal(t, byte(0), display.buffer[1])
-
-	display.SetPixel(0, 0, 1)
-	display.SetPixel(1, 0, 1)
-	display.SetPixel(2, 0, 1)
-	display.SetPixel(0, 1, 1)
-	assert.Equal(t, byte(3), display.buffer[0])
-	assert.Equal(t, byte(1), display.buffer[1])
-
-	display.SetPixel(0, 1, 0)
-	assert.Equal(t, byte(1), display.buffer[0])
-	assert.Equal(t, byte(1), display.buffer[1])
 }

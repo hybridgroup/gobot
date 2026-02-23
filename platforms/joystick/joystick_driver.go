@@ -11,6 +11,7 @@ import (
 	"gobot.io/x/gobot/v2"
 )
 
+//nolint:godoclint // ok here
 const (
 	// Dualshock3 joystick configuration.
 	Dualshock3 = "dualshock3"
