@@ -70,8 +70,16 @@ type joystickConfig struct {
 }
 
 // NewDriver returns a new Driver with a polling interval of
-// 10 Milliseconds given a Joystick Adaptor and json button configuration
-// file location.
+// 10 Milliseconds given a Joystick Adaptor and a config.
+//
+// The config parameter accepts one of two forms:
+//
+//  1. one of the special values exported by this package (Dualshock3,
+//     Dualshock4, Dualsense, TFlightHotasX, Xbox360, Xbox360RockBandDrums,
+//     XboxOne, Shield, NintendoSwitchPair), in which case the built-in
+//     button and axis mapping for that device is used.
+//  2. a path to a json button configuration file. Relative paths are
+//     resolved against the current working directory of the running process.
 //
 // Optionally accepts:
 //
