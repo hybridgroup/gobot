@@ -216,3 +216,23 @@ func TestDriverInvalidConfig(t *testing.T) {
 	err := d.Start()
 	require.ErrorContains(t, err, "loadfile error")
 }
+
+func TestDriverSpecialConfigConstants(t *testing.T) {
+	for _, config := range []string{
+		Dualshock3,
+		Dualshock4,
+		Dualsense,
+		TFlightHotasX,
+		Xbox360,
+		Xbox360RockBandDrums,
+		XboxOne,
+		Shield,
+		NintendoSwitchPair,
+	} {
+		t.Run(config, func(t *testing.T) {
+			d, _ := initTestDriver(config)
+			require.NoError(t, d.initConfig())
+			assert.NotEmpty(t, d.config.Name)
+		})
+	}
+}
