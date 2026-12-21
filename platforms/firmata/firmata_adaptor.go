@@ -207,37 +207,48 @@ func (f *Adaptor) DigitalRead(pin string) (int, error) {
 	return f.Board.Pins()[p].Value, nil
 }
 
-// AnalogRead retrieves value from analog pin.
-// Returns -1 if the response from the board has timed out
+// AnalogRead retrieves the latest value from the zero-based analog channel named by pin.
 func (f *Adaptor) AnalogRead(pin string) (int, error) {
-	p, err := strconv.Atoi(pin)
+	channelIndex, err := strconv.Atoi(pin)
 	if err != nil {
 		return 0, err
 	}
 
-	p = f.digitalPin(p)
+	pinIndex, err := f.analogPinLookup(channelIndex)
+	if err != nil {
+		return 0, err
+	}
 
-	if f.Board.Pins()[p].Mode != client.Analog {
-		if err := f.Board.SetPinMode(p, client.Analog); err != nil {
+	if f.Board.Pins()[pinIndex].Mode != client.Analog {
+		if err := f.Board.SetPinMode(pinIndex, client.Analog); err != nil {
 			return 0, err
 		}
 
-		if err := f.Board.ReportAnalog(p, 1); err != nil {
+		// Firmata sets the mode by physical pin index and enables reports by analog channel index.
+		if err := f.Board.ReportAnalog(channelIndex, 1); err != nil {
 			return 0, err
 		}
 		<-time.After(10 * time.Millisecond)
 	}
 
-	return f.Board.Pins()[p].Value, nil
+	return f.Board.Pins()[pinIndex].Value, nil
 }
 
 func (f *Adaptor) WriteSysex(data []byte) error {
 	return f.Board.WriteSysex(data)
 }
 
-// digitalPin converts pin number to digital mapping
-func (f *Adaptor) digitalPin(pin int) int {
-	return pin + 14
+// analogPinLookup maps an analog channel index to its physical pin index in Board.Pins().
+func (f *Adaptor) analogPinLookup(channelIndex int) (int, error) {
+	// Analog reports encode the channel in four bits. Mapping value 127 means no analog input.
+	if channelIndex >= 0 && channelIndex <= 15 {
+		for pinIndex, state := range f.Board.Pins() {
+			if state.AnalogChannel == channelIndex {
+				return pinIndex, nil
+			}
+		}
+	}
+	return 0, fmt.Errorf("analog channel %d is not available", channelIndex)
 }
 
 // GetI2cConnection returns an i2c connection to a device on a specified bus.
