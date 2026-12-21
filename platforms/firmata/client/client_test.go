@@ -117,7 +117,7 @@ func initTestFirmataWithReadWriteCloser(name string, data ...[]byte) (*Client, r
 func TestPins(t *testing.T) {
 	b, _ := initTestFirmataWithReadWriteCloser(t.Name(), testDataCapabilitiesResponse, testDataAnalogMappingResponse)
 	assert.Len(t, b.Pins(), 20)
-	assert.Len(t, b.analogPins, 6)
+	assert.Len(t, b.analogPinIndices, 6)
 }
 
 func TestProcessAnalogMapping(t *testing.T) {

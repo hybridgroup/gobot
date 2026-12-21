@@ -64,14 +64,14 @@ var (
 type Client struct {
 	gobot.Eventer
 
-	pins            []Pin
-	FirmwareName    string
-	ProtocolVersion string
-	connecting      atomic.Value
-	connected       atomic.Value
-	connection      io.ReadWriteCloser
-	analogPins      map[int]int
-	ConnectTimeout  time.Duration
+	pins             []Pin
+	FirmwareName     string
+	ProtocolVersion  string
+	connecting       atomic.Value
+	connected        atomic.Value
+	connection       io.ReadWriteCloser
+	analogPinIndices map[int]int // Analog channel index to physical pin index.
+	ConnectTimeout   time.Duration
 }
 
 // Pin represents a pin on the firmata board
@@ -93,13 +93,13 @@ type I2cReply struct {
 // New returns a new Client
 func New() *Client {
 	c := &Client{
-		ProtocolVersion: "",
-		FirmwareName:    "",
-		connection:      nil,
-		ConnectTimeout:  15 * time.Second,
-		pins:            []Pin{},
-		analogPins:      make(map[int]int),
-		Eventer:         gobot.NewEventer(),
+		ProtocolVersion:  "",
+		FirmwareName:     "",
+		connection:       nil,
+		ConnectTimeout:   15 * time.Second,
+		pins:             []Pin{},
+		analogPinIndices: make(map[int]int),
+		Eventer:          gobot.NewEventer(),
 	}
 
 	c.connecting.Store(false)
@@ -403,13 +403,13 @@ func (b *Client) process() error {
 			return err
 		}
 		value := uint(buf[0]) | uint(buf[1])<<7
-		pin := int((messageType & 0x0F))
+		channelIndex := int(messageType & 0x0F)
 
-		if physicalPin, ok := b.analogPins[pin]; ok {
-			if len(b.pins) > physicalPin {
+		if pinIndex, ok := b.analogPinIndices[channelIndex]; ok {
+			if len(b.pins) > pinIndex {
 				//nolint:gosec // TODO: fix later
-				b.pins[physicalPin].Value = int(value)
-				b.Publish(b.Event(fmt.Sprintf("AnalogRead%v", pin)), b.pins[physicalPin].Value)
+				b.pins[pinIndex].Value = int(value)
+				b.Publish(b.Event(fmt.Sprintf("AnalogRead%v", channelIndex)), b.pins[pinIndex].Value)
 			}
 		}
 	case DigitalMessageRangeStart <= messageType &&
@@ -479,18 +479,18 @@ func (b *Client) process() error {
 			}
 			b.Publish(b.Event("CapabilityQuery"), nil)
 		case AnalogMappingResponse:
-			pinIndex := 0
-			b.analogPins = make(map[int]int)
+			b.analogPinIndices = make(map[int]int)
 
-			for _, val := range currentBuffer[2 : len(currentBuffer)-1] {
-				b.pins[pinIndex].AnalogChannel = int(val)
+			// Each byte is the analog channel index for the physical pin at that position.
+			// Channel indices can be sparse or out of order. A value of 127 marks a non-analog pin.
+			for pinIndex, channel := range currentBuffer[2 : len(currentBuffer)-1] {
+				channelIndex := int(channel)
+				b.pins[pinIndex].AnalogChannel = channelIndex
 
-				if val != 127 {
-					// Analog channels need not follow physical pin order or be contiguous.
-					b.analogPins[int(val)] = pinIndex
-					b.AddEvent(fmt.Sprintf("AnalogRead%v", val))
+				if channelIndex != 127 {
+					b.analogPinIndices[channelIndex] = pinIndex
+					b.AddEvent(fmt.Sprintf("AnalogRead%v", channelIndex))
 				}
-				pinIndex++
 			}
 			b.Publish(b.Event("AnalogMappingQuery"), nil)
 		case PinStateResponse:

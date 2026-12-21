@@ -207,48 +207,48 @@ func (f *Adaptor) DigitalRead(pin string) (int, error) {
 	return f.Board.Pins()[p].Value, nil
 }
 
-// AnalogRead retrieves the latest value from an analog channel using the board's pin mapping.
+// AnalogRead retrieves the latest value from the zero-based analog channel named by pin.
 func (f *Adaptor) AnalogRead(pin string) (int, error) {
-	channel, err := strconv.Atoi(pin)
+	channelIndex, err := strconv.Atoi(pin)
 	if err != nil {
 		return 0, err
 	}
 
-	p, err := f.analogPinLookup(channel)
+	pinIndex, err := f.analogPinLookup(channelIndex)
 	if err != nil {
 		return 0, err
 	}
 
-	if f.Board.Pins()[p].Mode != client.Analog {
-		if err := f.Board.SetPinMode(p, client.Analog); err != nil {
+	if f.Board.Pins()[pinIndex].Mode != client.Analog {
+		if err := f.Board.SetPinMode(pinIndex, client.Analog); err != nil {
 			return 0, err
 		}
 
-		// Reporting uses the analog channel; setting the mode uses the physical pin.
-		if err := f.Board.ReportAnalog(channel, 1); err != nil {
+		// Firmata sets the mode by physical pin index and enables reports by analog channel index.
+		if err := f.Board.ReportAnalog(channelIndex, 1); err != nil {
 			return 0, err
 		}
 		<-time.After(10 * time.Millisecond)
 	}
 
-	return f.Board.Pins()[p].Value, nil
+	return f.Board.Pins()[pinIndex].Value, nil
 }
 
 func (f *Adaptor) WriteSysex(data []byte) error {
 	return f.Board.WriteSysex(data)
 }
 
-// analogPinLookup finds the physical pin advertised for an analog input channel.
-func (f *Adaptor) analogPinLookup(channel int) (int, error) {
+// analogPinLookup maps an analog channel index to its physical pin index in Board.Pins().
+func (f *Adaptor) analogPinLookup(channelIndex int) (int, error) {
 	// Analog reports encode the channel in four bits. Mapping value 127 means no analog input.
-	if channel >= 0 && channel <= 15 {
-		for pin, state := range f.Board.Pins() {
-			if state.AnalogChannel == channel {
-				return pin, nil
+	if channelIndex >= 0 && channelIndex <= 15 {
+		for pinIndex, state := range f.Board.Pins() {
+			if state.AnalogChannel == channelIndex {
+				return pinIndex, nil
 			}
 		}
 	}
-	return 0, fmt.Errorf("analog channel %d is not available", channel)
+	return 0, fmt.Errorf("analog channel %d is not available", channelIndex)
 }
 
 // GetI2cConnection returns an i2c connection to a device on a specified bus.
