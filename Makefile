@@ -2,9 +2,8 @@
 ALL_EXAMPLES := $(shell grep -l -r --include "*.go" 'build example' ./)
 # prevent examples with gocv (opencv) dependencies
 EXAMPLES_NO_GOCV := $(shell grep -L 'gocv' $(ALL_EXAMPLES))
-EXAMPLES_NO_GOCV_NO_TODO := $(shell grep -L 'example_todo' $(EXAMPLES_NO_GOCV))
 # used examples
-EXAMPLES := $(EXAMPLES_NO_GOCV_NO_TODO)
+EXAMPLES := $(EXAMPLES_NO_GOCV)
 
 .PHONY: test test_race test_cover robeaux version_check fmt_check fmt_fix examples examples_check examples_fmt_fix $(EXAMPLES)
 

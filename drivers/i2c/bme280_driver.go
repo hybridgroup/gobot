@@ -201,7 +201,7 @@ func (d *BME280Driver) initHumidity() error {
 		return err
 	}
 
-	d.humCalCoeffs.h4 = 0 + (int16(addrE4) << 4) | (int16(addrE5 & 0x0F))
+	d.humCalCoeffs.h4 = 0 + (int16(addrE4) << 4) | int16(addrE5&0x0F)
 	d.humCalCoeffs.h5 = 0 + (int16(addrE6) << 4) | (int16(addrE5) >> 4)
 
 	// The 'ctrl_hum' register (0xF2) sets the humidity data acquisition options of

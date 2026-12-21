@@ -49,7 +49,7 @@ func main() {
 		}
 		log.Printf("Conversion time @%d bit for Temp 0: %d ms\n", res1, time1)
 
-		gobot.Every(10*(time.Duration(time0))*time.Millisecond, func() {
+		gobot.Every(10*time.Duration(time0)*time.Millisecond, func() {
 			t0, err := temp0.Temperature()
 			if err != nil {
 				log.Printf("Err Temp 0: %v\n", err)
@@ -58,7 +58,7 @@ func main() {
 			fmt.Printf("Temp 0: %2.1f °C\n", t0)
 		})
 
-		gobot.Every(10*(time.Duration(time1))*time.Millisecond, func() {
+		gobot.Every(10*time.Duration(time1)*time.Millisecond, func() {
 			t1, err := temp1.Temperature()
 			if err != nil {
 				log.Printf("Err Temp 1:  %v\n", err)

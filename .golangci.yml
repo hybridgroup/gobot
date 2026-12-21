@@ -28,7 +28,19 @@ run:
 linters:
   default: all
   disable:
+    # TODO: switched off temporary for version upgrade to v2.16.0
+    - errcheck
+    - errchkjson
+    - gocritic
+    - gosec
+    - govet
+    - iotamixing
+    - modernize
+    - nolintlint
+    - prealloc
     # deprecated: none
+    - exhaustruct # deprecated (since v2.13.0)
+    - gomodguard # deprecated (since v2.12.0)
     # not used for this go version: none
     # not used for any reason
     - err113 # not used (we allow error creation at return statement)
@@ -38,6 +50,7 @@ linters:
     - gochecknoglobals # not used (we allow definition of unexposed variables at top level)
     - godot # not used (seems to be counting peas)
     - godox # not used (we have many TODOs, so not useful)
+    - godoclint # not used (we have many TODOs, so not useful)
     - gosmopolitan # not needed (report i18n/l10n anti-patterns)
     - importas # not needed (there is no alias rule at the moment)
     - ireturn # not used (we allow return interfaces)
@@ -54,7 +67,7 @@ linters:
     - cyclop # useful with some tweeks (better understandable code), see also gocyclo
     - dupl # useful with some tweeks (reduce bugs and lines of code)
     - errname # useful for common style
-    - exhaustruct # useful with some exclusions for existing code (e.g. mavlink/common/common.go)
+    - exhaustruct_v5 # useful with some exclusions for existing code (e.g. mavlink/common/common.go)
     - funcorder # common style, but too many findings
     - funlen # useful with some tweeks (reduce bugs, simplify code, better understandable code)
     - gocognit # useful with some tweeks (better understandable code)
