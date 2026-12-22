@@ -1,0 +1,46 @@
+name: test-linux
+
+on:
+  pull_request:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+
+jobs:
+  check_examples:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: false
+      - name: Debug version
+        run: go version
+      # digispark needs libusb, opencv needs opencv
+      - name: Install libusb
+        run: sudo apt-get install libusb-dev
+      - name: Check examples (except opencv)
+        run: make examples_check
+
+  fmt_check_examples:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Install linter
+        run: curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.4.0
+      - name: Add linter binary to path
+        run: echo "$HOME/go/bin" >> "$GITHUB_PATH"
+      - name: Debug linter version
+        run: golangci-lint --version
+      - name: Install gofumpt
+        run: go install mvdan.cc/gofumpt@latest
+      # digispark needs libusb, opencv needs opencv
+      - name: Install libusb
+        run: sudo apt-get install libusb-dev
+      - name: Check examples for linter issues (except opencv)
+        run: make examples_fmt

@@ -1,0 +1,42 @@
+name: test-linux
+
+on:
+  pull_request:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+
+jobs:
+  test_core_and_drivers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: false
+      - name: Debug version
+        run: go version
+      - name: Core and drivers tests
+        run: go test -race -v . ./drivers/...
+
+  test_platforms:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: false
+      - name: Debug version
+        run: go version
+      - name: Install libusb
+        run: sudo apt-get install libusb-dev
+      # digispark needs libusb, opencv needs opencv
+      - name: Platform tests (except opencv)
+        run: go test -race -v $(go list ./platforms/... | grep -v platforms/opencv)
