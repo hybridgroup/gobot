@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -25,11 +24,11 @@ func main() {
 
 	work := func() {
 		pebbleDriver.SendNotification("Hello Pebble!")
-		_ = pebbleDriver.On(pebbleDriver.Event("button"), func(data interface{}) {
+		_ = pebbleDriver.On(pebbleDriver.Event("button"), func(data any) {
 			fmt.Println("Button pushed: " + data.(string))
 		})
 
-		_ = pebbleDriver.On(pebbleDriver.Event("tap"), func(data interface{}) {
+		_ = pebbleDriver.On(pebbleDriver.Event("tap"), func(data any) {
 			fmt.Println("Tap event detected")
 		})
 	}

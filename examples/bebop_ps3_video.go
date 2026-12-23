@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -109,7 +108,7 @@ func main() {
 
 		recording := false
 
-		_ = stick.On(joystick.CirclePress, func(data interface{}) {
+		_ = stick.On(joystick.CirclePress, func(data any) {
 			if recording {
 				if err := drone.StopRecording(); err != nil {
 					fmt.Println(err)
@@ -122,38 +121,38 @@ func main() {
 			recording = !recording
 		})
 
-		_ = stick.On(joystick.SquarePress, func(data interface{}) {
+		_ = stick.On(joystick.SquarePress, func(data any) {
 			if err := drone.HullProtection(true); err != nil {
 				fmt.Println(err)
 			}
 			drone.TakeOff()
 		})
-		_ = stick.On(joystick.TrianglePress, func(data interface{}) {
+		_ = stick.On(joystick.TrianglePress, func(data any) {
 			if err := drone.Stop(); err != nil {
 				fmt.Println(err)
 			}
 		})
-		_ = stick.On(joystick.XPress, func(data interface{}) {
+		_ = stick.On(joystick.XPress, func(data any) {
 			if err := drone.Land(); err != nil {
 				fmt.Println(err)
 			}
 		})
-		_ = stick.On(joystick.LeftX, func(data interface{}) {
+		_ = stick.On(joystick.LeftX, func(data any) {
 			val := float64(data.(int))
 			leftX.Store(val)
 		})
 
-		_ = stick.On(joystick.LeftY, func(data interface{}) {
+		_ = stick.On(joystick.LeftY, func(data any) {
 			val := float64(data.(int))
 			leftY.Store(val)
 		})
 
-		_ = stick.On(joystick.RightX, func(data interface{}) {
+		_ = stick.On(joystick.RightX, func(data any) {
 			val := float64(data.(int))
 			rightX.Store(val)
 		})
 
-		_ = stick.On(joystick.RightY, func(data interface{}) {
+		_ = stick.On(joystick.RightY, func(data any) {
 			val := float64(data.(int))
 			rightY.Store(val)
 		})

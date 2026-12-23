@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -37,34 +36,34 @@ func main() {
 	rightY.Store(float64(0.0))
 
 	work := func() {
-		_ = stick.On(joystick.SquarePress, func(data interface{}) {
+		_ = stick.On(joystick.SquarePress, func(data any) {
 			drone.TakeOff()
 		})
 
-		_ = stick.On(joystick.TrianglePress, func(data interface{}) {
+		_ = stick.On(joystick.TrianglePress, func(data any) {
 			drone.Hover()
 		})
 
-		_ = stick.On(joystick.XPress, func(data interface{}) {
+		_ = stick.On(joystick.XPress, func(data any) {
 			drone.Land()
 		})
 
-		_ = stick.On(joystick.LeftX, func(data interface{}) {
+		_ = stick.On(joystick.LeftX, func(data any) {
 			val := float64(data.(int))
 			leftX.Store(val)
 		})
 
-		_ = stick.On(joystick.LeftY, func(data interface{}) {
+		_ = stick.On(joystick.LeftY, func(data any) {
 			val := float64(data.(int))
 			leftY.Store(val)
 		})
 
-		_ = stick.On(joystick.RightX, func(data interface{}) {
+		_ = stick.On(joystick.RightX, func(data any) {
 			val := float64(data.(int))
 			rightX.Store(val)
 		})
 
-		_ = stick.On(joystick.RightY, func(data interface{}) {
+		_ = stick.On(joystick.RightY, func(data any) {
 			val := float64(data.(int))
 			rightY.Store(val)
 		})

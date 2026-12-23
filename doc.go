@@ -146,4 +146,4 @@ Finally, you can use Manager Gobot to add the complete Gobot API or control swar
 
 Copyright (c) 2013-2018 The Hybrid Group. Licensed under the Apache 2.0 license.
 */
-package gobot // import "gobot.io/x/gobot/v2"
+package gobot

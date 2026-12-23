@@ -31,7 +31,7 @@ type TemperatureSensorDriver struct {
 //
 // Supported options: see [aio.NewAnalogSensorDriver]
 // Adds the following API Commands: see [aio.NewAnalogSensorDriver]
-func NewTemperatureSensorDriver(a AnalogReader, pin string, opts ...interface{}) *TemperatureSensorDriver {
+func NewTemperatureSensorDriver(a AnalogReader, pin string, opts ...any) *TemperatureSensorDriver {
 	d := &TemperatureSensorDriver{AnalogSensorDriver: NewAnalogSensorDriver(a, pin)}
 	d.driverCfg.name = gobot.DefaultName("TemperatureSensor")
 
@@ -82,14 +82,14 @@ func TemperatureSensorNtcScaler(
 	ntc TemperatureSensorNtcConf,
 ) func(input int) (value float64) {
 	ntc.initialize()
-	return (func(input int) float64 {
+	return func(input int) float64 {
 		if input < 0 {
 			input = 0
 		}
-		rTherm := temperaturSensorGetResistance(uint(input), vRef, rOhm, reverse) //nolint:gosec // checked before
+		rTherm := temperaturSensorGetResistance(uint(input), vRef, rOhm, reverse)
 		temp := ntc.getTemp(rTherm)
 		return temp
-	})
+	}
 }
 
 // getResistance calculates the value of the series thermistor by given value

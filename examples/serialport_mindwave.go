@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -19,25 +18,25 @@ func main() {
 	neuro := neurosky.NewMindWaveDriver(adaptor)
 
 	work := func() {
-		_ = neuro.On(neuro.Event("extended"), func(data interface{}) {
+		_ = neuro.On(neuro.Event("extended"), func(data any) {
 			fmt.Println("Extended", data)
 		})
-		_ = neuro.On(neuro.Event("signal"), func(data interface{}) {
+		_ = neuro.On(neuro.Event("signal"), func(data any) {
 			fmt.Println("Signal", data)
 		})
-		_ = neuro.On(neuro.Event("attention"), func(data interface{}) {
+		_ = neuro.On(neuro.Event("attention"), func(data any) {
 			fmt.Println("Attention", data)
 		})
-		_ = neuro.On(neuro.Event("meditation"), func(data interface{}) {
+		_ = neuro.On(neuro.Event("meditation"), func(data any) {
 			fmt.Println("Meditation", data)
 		})
-		_ = neuro.On(neuro.Event("blink"), func(data interface{}) {
+		_ = neuro.On(neuro.Event("blink"), func(data any) {
 			fmt.Println("Blink", data)
 		})
-		_ = neuro.On(neuro.Event("wave"), func(data interface{}) {
+		_ = neuro.On(neuro.Event("wave"), func(data any) {
 			fmt.Println("Wave", data)
 		})
-		_ = neuro.On(neuro.Event("eeg"), func(data interface{}) {
+		_ = neuro.On(neuro.Event("eeg"), func(data any) {
 			eeg := data.(neurosky.MindWaveEEGData)
 			fmt.Println("Delta", eeg.Delta)
 			fmt.Println("Theta", eeg.Theta)

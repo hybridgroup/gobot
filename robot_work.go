@@ -104,8 +104,7 @@ func (r *Robot) WorkRegistry() *RobotWorkRegistry {
 // Every calls the given function for every tick of the provided duration.
 func (r *Robot) Every(ctx context.Context, d time.Duration, f func()) *RobotWork {
 	rw := r.workRegistry.registerEvery(ctx, d, f)
-	r.WorkEveryWaitGroup.Add(1)
-	go func() {
+	r.WorkEveryWaitGroup.Go(func() {
 	EVERYWORK:
 		for {
 			select {
@@ -118,8 +117,7 @@ func (r *Robot) Every(ctx context.Context, d time.Duration, f func()) *RobotWork
 				rw.tickCount++
 			}
 		}
-		r.WorkEveryWaitGroup.Done()
-	}()
+	})
 	return rw
 }
 
@@ -127,8 +125,7 @@ func (r *Robot) Every(ctx context.Context, d time.Duration, f func()) *RobotWork
 func (r *Robot) After(ctx context.Context, d time.Duration, f func()) *RobotWork {
 	rw := r.workRegistry.registerAfter(ctx, d, f)
 	ch := time.After(d)
-	r.WorkAfterWaitGroup.Add(1)
-	go func() {
+	r.WorkAfterWaitGroup.Go(func() {
 	AFTERWORK:
 		for {
 			select {
@@ -139,8 +136,7 @@ func (r *Robot) After(ctx context.Context, d time.Duration, f func()) *RobotWork
 				f()
 			}
 		}
-		r.WorkAfterWaitGroup.Done()
-	}()
+	})
 	return rw
 }
 

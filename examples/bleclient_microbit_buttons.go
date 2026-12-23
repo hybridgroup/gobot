@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -38,11 +37,11 @@ func main() {
 	ubit := microbit.NewButtonDriver(bleAdaptor)
 
 	work := func() {
-		_ = ubit.On(microbit.ButtonAEvent, func(data interface{}) {
+		_ = ubit.On(microbit.ButtonAEvent, func(data any) {
 			fmt.Println("button A", data)
 		})
 
-		_ = ubit.On(microbit.ButtonBEvent, func(data interface{}) {
+		_ = ubit.On(microbit.ButtonBEvent, func(data any) {
 			fmt.Println("button B", data)
 		})
 	}

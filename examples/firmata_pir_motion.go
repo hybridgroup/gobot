@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -29,13 +28,13 @@ func main() {
 	led := gpio.NewLedDriver(firmataAdaptor, "13")
 
 	work := func() {
-		_ = sensor.On(gpio.MotionDetected, func(data interface{}) {
+		_ = sensor.On(gpio.MotionDetected, func(data any) {
 			fmt.Println(gpio.MotionDetected)
 			if err := led.On(); err != nil {
 				fmt.Println(err)
 			}
 		})
-		_ = sensor.On(gpio.MotionStopped, func(data interface{}) {
+		_ = sensor.On(gpio.MotionStopped, func(data any) {
 			fmt.Println(gpio.MotionStopped)
 			if err := led.Off(); err != nil {
 				fmt.Println(err)

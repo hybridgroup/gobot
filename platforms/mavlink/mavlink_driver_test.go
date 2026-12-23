@@ -49,16 +49,16 @@ func TestMavlinkDriverStart(t *testing.T) {
 	packet := make(chan *common.MAVLinkPacket)
 	message := make(chan common.MAVLinkMessage)
 
-	_ = d.On(PacketEvent, func(data interface{}) {
+	_ = d.On(PacketEvent, func(data any) {
 		packet <- data.(*common.MAVLinkPacket)
 	})
-	_ = d.On(MessageEvent, func(data interface{}) {
+	_ = d.On(MessageEvent, func(data any) {
 		message <- data.(common.MAVLinkMessage)
 	})
-	_ = d.On(ErrorIOEvent, func(data interface{}) {
+	_ = d.On(ErrorIOEvent, func(data any) {
 		err <- data.(error)
 	})
-	_ = d.On(ErrorMAVLinkEvent, func(data interface{}) {
+	_ = d.On(ErrorMAVLinkEvent, func(data any) {
 		err <- data.(error)
 	})
 
@@ -77,7 +77,8 @@ func TestMavlinkDriverStart(t *testing.T) {
 		require.Fail(t, "message was not emitted")
 	}
 	select {
-	case <-err:
+	case e := <-err:
+		require.ErrorContains(t, e, "out of bytes")
 	case <-time.After(100 * time.Millisecond):
 		require.Fail(t, "error was not emitted")
 	}

@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -19,7 +18,7 @@ func main() {
 	iris := mavlink.NewDriver(adaptor)
 
 	work := func() {
-		_ = iris.Once(mavlink.PacketEvent, func(data interface{}) {
+		_ = iris.Once(mavlink.PacketEvent, func(data any) {
 			packet := data.(*common.MAVLinkPacket)
 
 			dataStream := common.NewRequestDataStream(100,
@@ -34,7 +33,7 @@ func main() {
 			}
 		})
 
-		_ = iris.On(mavlink.MessageEvent, func(data interface{}) {
+		_ = iris.On(mavlink.MessageEvent, func(data any) {
 			if data.(common.MAVLinkMessage).Id() == 30 {
 				message := data.(*common.Attitude)
 				fmt.Println("Attitude")
