@@ -231,7 +231,7 @@ func (d *SpheroDriver) ConfigureCollisionDetection(cc spherocommon.CollisionConf
 	d.sendCraftPacket([]uint8{cc.Method, cc.Xt, cc.Yt, cc.Xs, cc.Ys, cc.Dead}, 0x12)
 }
 
-// SetCalibration sets up Sphero for manual heading calibration.
+// StartCalibration sets up Sphero for manual heading calibration.
 // It does this by turning on the tail light (so you can tell where it's
 // facing) and disabling stabilization (so you can adjust the heading).
 //

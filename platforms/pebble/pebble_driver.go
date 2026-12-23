@@ -76,7 +76,7 @@ func (d *Driver) SendNotification(message string) string {
 	return message
 }
 
-// PendingMessages returns messages to be sent as notifications to pebble
+// PendingMessage returns messages to be sent as notifications to pebble
 // (Not intended to be used directly)
 func (d *Driver) PendingMessage() string {
 	if len(d.Messages) < 1 {

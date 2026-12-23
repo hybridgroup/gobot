@@ -29,7 +29,7 @@ linters:
   default: all
   disable:
     # TODO: switched off temporary for version upgrade to v2.16.0
-    - gosec
+    #- gosec
     - prealloc
     # deprecated: none
     - exhaustruct # deprecated (since v2.13.0)

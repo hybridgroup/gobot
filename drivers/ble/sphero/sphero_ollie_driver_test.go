@@ -111,7 +111,7 @@ func TestDataStreaming(t *testing.T) {
 			require.NoError(t, err)
 
 			c := uint16(b)
-			bytes = append(bytes, byte(c))
+			bytes = append(bytes, byte(c)) //nolint:gosec // ok for this test
 		}
 		d.handleResponses(bytes)
 	}

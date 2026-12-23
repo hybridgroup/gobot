@@ -5,6 +5,8 @@ import (
 	"log"
 	"strings"
 	"time"
+
+	"gobot.io/x/gobot/v2"
 )
 
 // PCF8591 supports addresses from 0x48 to 0x4F
@@ -251,7 +253,10 @@ func (d *PCF8591Driver) AnalogWrite(pin string, value int) error {
 	d.mutex.Lock()
 	defer d.mutex.Unlock()
 
-	byteVal := byte(value)
+	byteVal := gobot.IntToByte(value)
+	if int(byteVal) != value {
+		return fmt.Errorf("the given value %d is out of limit 0..255", value)
+	}
 
 	if d.lastAnaOut == byteVal {
 		if pcf8591Debug {
@@ -286,7 +291,7 @@ func (d *PCF8591Driver) AnalogOutputState(state bool) error {
 func PCF8591ParseModeChan(description string) (*pcf8591ModeChan, error) {
 	mc, ok := pcf8591ModeMap[description]
 	if !ok {
-		descriptions := []string{}
+		descriptions := make([]string, 0, len(pcf8591ModeMap))
 		for k := range pcf8591ModeMap {
 			descriptions = append(descriptions, k)
 		}

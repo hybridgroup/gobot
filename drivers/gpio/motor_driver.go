@@ -172,7 +172,7 @@ func (d *MotorDriver) Backward(speed byte) error {
 	return nil
 }
 
-// Direction sets the direction pin to the specified direction.
+// SetDirection sets the direction pin to the specified direction.
 func (d *MotorDriver) SetDirection(direction string) error {
 	d.currentDirection = direction
 	if d.motorCfg.directionPin != "" {

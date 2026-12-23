@@ -362,7 +362,7 @@ func (d *Driver) TakeOff() error {
 	return err
 }
 
-// Throw & Go support
+// ThrowTakeOff provides throw & go support.
 func (d *Driver) ThrowTakeOff() error {
 	buf, _ := d.createPacket(throwtakeoffCommand, 0x48, 0)
 	d.seq++

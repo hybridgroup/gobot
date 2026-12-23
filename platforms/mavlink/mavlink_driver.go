@@ -12,7 +12,7 @@ const (
 	PacketEvent = "packet"
 	// MessageEvent event
 	MessageEvent = "message"
-	// ErrorIOEEvent event
+	// ErrorIOEvent event
 	ErrorIOEvent = "errorIO"
 	// ErrorMAVLinkEvent event
 	ErrorMAVLinkEvent = "errorMAVLink"
