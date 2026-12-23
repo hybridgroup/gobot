@@ -92,7 +92,7 @@ func TestPIRMotionStart(t *testing.T) {
 	// act: start cyclic reading
 	err := d.Start()
 
-	_ = d.Once(MotionDetected, func(data interface{}) {
+	_ = d.Once(MotionDetected, func(data any) {
 		assert.True(t, d.active)
 		nextVal <- 0
 		sem <- true
@@ -107,7 +107,7 @@ func TestPIRMotionStart(t *testing.T) {
 		require.Fail(t, "PIRMotionDriver Event \"MotionDetected\" was not published")
 	}
 
-	_ = d.Once(MotionStopped, func(data interface{}) {
+	_ = d.Once(MotionStopped, func(data any) {
 		assert.False(t, d.active)
 		nextVal <- -1
 		sem <- true
@@ -119,7 +119,7 @@ func TestPIRMotionStart(t *testing.T) {
 		require.Fail(t, "PIRMotionDriver Event \"MotionStopped\" was not published")
 	}
 
-	_ = d.Once(Error, func(data interface{}) {
+	_ = d.Once(Error, func(data any) {
 		sem <- true
 	})
 
@@ -129,7 +129,7 @@ func TestPIRMotionStart(t *testing.T) {
 		require.Fail(t, "PIRMotionDriver Event \"Error\" was not published")
 	}
 
-	_ = d.Once(MotionDetected, func(data interface{}) {
+	_ = d.Once(MotionDetected, func(data any) {
 		sem <- true
 	})
 
@@ -149,15 +149,13 @@ func TestPIRMotionHalt(t *testing.T) {
 	require.NoError(t, d.Start())
 	timeout := 2 * d.pirMotionCfg.readInterval
 	wg := sync.WaitGroup{}
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
+	wg.Go(func() {
 		select {
 		case <-d.halt: // wait until halt is broadcasted by close the channel
 		case <-time.After(timeout): // otherwise run into the timeout
 			assert.Fail(t, fmt.Sprintf("halt was not received within %s", timeout))
 		}
-	}()
+	})
 	// act & assert
 	require.NoError(t, d.Halt())
 	wg.Wait() // wait until the go function was really finished

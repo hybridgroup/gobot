@@ -44,4 +44,4 @@ Example:
 For more information refer to the beaglebone README:
 https://github.com/hybridgroup/gobot/blob/release/platforms/beagleboard/README.md
 */
-package beagleboard // import "gobot.io/x/gobot/v2/platforms/beagleboard"
+package beagleboard

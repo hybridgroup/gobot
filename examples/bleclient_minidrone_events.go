@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -30,19 +29,19 @@ func main() {
 	drone := parrot.NewMinidroneDriver(bleAdaptor)
 
 	work := func() {
-		_ = drone.On(parrot.BatteryEvent, func(data interface{}) {
+		_ = drone.On(parrot.BatteryEvent, func(data any) {
 			fmt.Printf("battery: %d\n", data)
 		})
 
-		_ = drone.On(parrot.FlightStatusEvent, func(data interface{}) {
+		_ = drone.On(parrot.FlightStatusEvent, func(data any) {
 			fmt.Printf("flight status: %d\n", data)
 		})
 
-		_ = drone.On(parrot.TakeoffEvent, func(data interface{}) {
+		_ = drone.On(parrot.TakeoffEvent, func(data any) {
 			fmt.Println("taking off...")
 		})
 
-		_ = drone.On(parrot.HoveringEvent, func(data interface{}) {
+		_ = drone.On(parrot.HoveringEvent, func(data any) {
 			fmt.Println("hovering!")
 			gobot.After(5*time.Second, func() {
 				if err := drone.Land(); err != nil {
@@ -51,11 +50,11 @@ func main() {
 			})
 		})
 
-		_ = drone.On(parrot.LandingEvent, func(data interface{}) {
+		_ = drone.On(parrot.LandingEvent, func(data any) {
 			fmt.Println("landing...")
 		})
 
-		_ = drone.On(parrot.LandedEvent, func(data interface{}) {
+		_ = drone.On(parrot.LandedEvent, func(data any) {
 			fmt.Println("landed.")
 		})
 

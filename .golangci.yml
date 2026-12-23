@@ -29,14 +29,7 @@ linters:
   default: all
   disable:
     # TODO: switched off temporary for version upgrade to v2.16.0
-    - errcheck
-    - errchkjson
-    - gocritic
     - gosec
-    - govet
-    - iotamixing
-    - modernize
-    - nolintlint
     - prealloc
     # deprecated: none
     - exhaustruct # deprecated (since v2.13.0)

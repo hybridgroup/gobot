@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -51,7 +50,7 @@ func main() {
 	drone := tello.NewDriver("8888")
 	keys := keyboard.NewDriver()
 
-	_ = keys.On(keyboard.Key, func(data interface{}) {
+	_ = keys.On(keyboard.Key, func(data any) {
 		key := data.(keyboard.KeyEvent)
 		switch key.Key {
 		case keyboard.A:
@@ -121,7 +120,7 @@ func main() {
 
 	var flightData *tello.FlightData
 	work := func() {
-		_ = drone.On(tello.FlightDataEvent, func(data interface{}) {
+		_ = drone.On(tello.FlightDataEvent, func(data any) {
 			flightData = data.(*tello.FlightData)
 			fmt.Println("Height:", flightData.Height)
 		})

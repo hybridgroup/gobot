@@ -137,9 +137,9 @@ func TestGroveDriverHalt_WithSensorCyclicRead(t *testing.T) {
 	}
 
 	for _, driver := range drivers {
-		var callCount int32
+		var callCount atomic.Int32
 		testAdaptor.analogReadFunc = func() (int, error) {
-			atomic.AddInt32(&callCount, 1)
+			callCount.Add(1)
 			return 42, nil
 		}
 
@@ -148,11 +148,11 @@ func TestGroveDriverHalt_WithSensorCyclicRead(t *testing.T) {
 		time.Sleep(20 * time.Millisecond)
 
 		_ = driver.Halt()
-		lastCallCount := atomic.LoadInt32(&callCount)
+		lastCallCount := callCount.Load()
 		// If driver was not halted, digital reads would still continue
 		time.Sleep(20 * time.Millisecond)
 		// note: if a reading is already in progress, it will be finished before halt have an impact
-		if atomic.LoadInt32(&callCount) > lastCallCount+1 {
+		if callCount.Load() > lastCallCount+1 {
 			require.Fail(t, "AnalogRead was called more than once after driver was halted")
 		}
 	}
@@ -180,7 +180,7 @@ func TestGroveDriverWithSensorCyclicReadPublishesError(t *testing.T) {
 		require.NoError(t, driver.Start())
 
 		// expect error
-		_ = driver.Once(driver.Event(Error), func(data interface{}) {
+		_ = driver.Once(driver.Event(Error), func(data any) {
 			assert.Equal(t, "read error", data.(error).Error())
 			close(sem)
 		})
@@ -196,10 +196,10 @@ func TestGroveDriverWithSensorCyclicReadPublishesError(t *testing.T) {
 	}
 }
 
-func groveGetType(driver interface{}) string {
+func groveGetType(driver any) string {
 	d := reflect.TypeOf(driver)
 
-	if d.Kind() == reflect.Ptr {
+	if d.Kind() == reflect.Pointer {
 		return d.Elem().Name()
 	}
 

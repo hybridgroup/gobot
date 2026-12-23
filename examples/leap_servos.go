@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -29,7 +28,7 @@ func main() {
 
 	work := func() {
 		fist := false
-		_ = l.On(leap.MessageEvent, func(data interface{}) {
+		_ = l.On(leap.MessageEvent, func(data any) {
 			handIsOpen := len(data.(leap.Frame).Pointables) > 0
 			if handIsOpen && fist {
 				if err := servo1.Move(0); err != nil {

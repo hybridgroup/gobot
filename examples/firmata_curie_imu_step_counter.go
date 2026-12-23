@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -31,7 +30,7 @@ func main() {
 	imu := curie.NewIMUDriver(firmataAdaptor)
 
 	work := func() {
-		_ = imu.On("Steps", func(data interface{}) {
+		_ = imu.On("Steps", func(data any) {
 			log.Println("Steps", data)
 		})
 

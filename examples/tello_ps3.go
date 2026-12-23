@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -48,62 +47,62 @@ func main() {
 		rightX.Store(float64(0.0))
 		rightY.Store(float64(0.0))
 
-		_ = stick.On(joystick.TrianglePress, func(data interface{}) {
+		_ = stick.On(joystick.TrianglePress, func(data any) {
 			if err := drone.TakeOff(); err != nil {
 				fmt.Println(err)
 			}
 		})
 
-		_ = stick.On(joystick.XPress, func(data interface{}) {
+		_ = stick.On(joystick.XPress, func(data any) {
 			if err := drone.Land(); err != nil {
 				fmt.Println(err)
 			}
 		})
 
-		_ = stick.On(joystick.UpPress, func(data interface{}) {
+		_ = stick.On(joystick.UpPress, func(data any) {
 			fmt.Println("FrontFlip")
 			if err := drone.FrontFlip(); err != nil {
 				fmt.Println(err)
 			}
 		})
 
-		_ = stick.On(joystick.DownPress, func(data interface{}) {
+		_ = stick.On(joystick.DownPress, func(data any) {
 			fmt.Println("BackFlip")
 			if err := drone.BackFlip(); err != nil {
 				fmt.Println(err)
 			}
 		})
 
-		_ = stick.On(joystick.RightPress, func(data interface{}) {
+		_ = stick.On(joystick.RightPress, func(data any) {
 			fmt.Println("RightFlip")
 			if err := drone.RightFlip(); err != nil {
 				fmt.Println(err)
 			}
 		})
 
-		_ = stick.On(joystick.LeftPress, func(data interface{}) {
+		_ = stick.On(joystick.LeftPress, func(data any) {
 			fmt.Println("LeftFlip")
 			if err := drone.LeftFlip(); err != nil {
 				fmt.Println(err)
 			}
 		})
 
-		_ = stick.On(joystick.LeftX, func(data interface{}) {
+		_ = stick.On(joystick.LeftX, func(data any) {
 			val := float64(data.(int))
 			leftX.Store(val)
 		})
 
-		_ = stick.On(joystick.LeftY, func(data interface{}) {
+		_ = stick.On(joystick.LeftY, func(data any) {
 			val := float64(data.(int))
 			leftY.Store(val)
 		})
 
-		_ = stick.On(joystick.RightX, func(data interface{}) {
+		_ = stick.On(joystick.RightX, func(data any) {
 			val := float64(data.(int))
 			rightX.Store(val)
 		})
 
-		_ = stick.On(joystick.RightY, func(data interface{}) {
+		_ = stick.On(joystick.RightY, func(data any) {
 			val := float64(data.(int))
 			rightY.Store(val)
 		})

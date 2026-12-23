@@ -118,7 +118,7 @@ func NewHD44780Driver(
 	pinRS string,
 	pinEN string,
 	pinDataBits HD44780DataPin,
-	opts ...interface{},
+	opts ...any,
 ) *HD44780Driver {
 	d := &HD44780Driver{
 		driver:     newDriver(a, "HD44780"),

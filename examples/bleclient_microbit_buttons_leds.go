@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -41,7 +40,7 @@ func main() {
 	leds := microbit.NewLEDDriver(bleAdaptor)
 
 	work := func() {
-		_ = buttons.On(microbit.ButtonAEvent, func(data interface{}) {
+		_ = buttons.On(microbit.ButtonAEvent, func(data any) {
 			if data.([]byte)[0] == 1 {
 				if err := leds.UpLeftArrow(); err != nil {
 					fmt.Println(err)
@@ -54,7 +53,7 @@ func main() {
 			}
 		})
 
-		_ = buttons.On(microbit.ButtonBEvent, func(data interface{}) {
+		_ = buttons.On(microbit.ButtonBEvent, func(data any) {
 			if data.([]byte)[0] == 1 {
 				if err := leds.UpRightArrow(); err != nil {
 					fmt.Println(err)

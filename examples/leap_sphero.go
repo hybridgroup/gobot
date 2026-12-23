@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -23,7 +22,7 @@ func main() {
 	spheroDriver := sphero.NewSpheroDriver(spheroAdaptor)
 
 	work := func() {
-		_ = leapDriver.On(leap.MessageEvent, func(data interface{}) {
+		_ = leapDriver.On(leap.MessageEvent, func(data any) {
 			hands := data.(leap.Frame).Hands
 
 			if len(hands) > 0 {

@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -45,7 +44,7 @@ func main() {
 
 			conway.birth()
 
-			_ = cell.On(spherocommon.CollisionEvent, func(data interface{}) {
+			_ = cell.On(spherocommon.CollisionEvent, func(data any) {
 				conway.contact()
 			})
 

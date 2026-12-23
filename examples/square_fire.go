@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -73,11 +72,11 @@ func main() {
 			}
 		})
 
-		_ = button.On(gpio.ButtonPush, func(data interface{}) {
+		_ = button.On(gpio.ButtonPush, func(data any) {
 			flash = true
 		})
 
-		_ = button.On(gpio.ButtonRelease, func(data interface{}) {
+		_ = button.On(gpio.ButtonRelease, func(data any) {
 			flash = false
 			if err := red.Brightness(0x00); err != nil {
 				fmt.Println(err)
@@ -98,7 +97,7 @@ func main() {
 		work,
 	)
 
-	robot.AddCommand("enable", func(params map[string]interface{}) interface{} {
+	robot.AddCommand("enable", func(params map[string]any) any {
 		enabled = !enabled
 		return enabled
 	})

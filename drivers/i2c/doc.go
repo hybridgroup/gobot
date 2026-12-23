@@ -8,4 +8,4 @@ Installing:
 For further information refer to i2c README:
 https://github.com/hybridgroup/gobot/blob/release/drivers/i2c/README.md
 */
-package i2c // import "gobot.io/x/gobot/v2/drivers/i2c"
+package i2c

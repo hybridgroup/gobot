@@ -6,4 +6,4 @@ https://github.com/hybridgroup/gobot/blob/release/platforms/sphero/bb8/README.md
 https://github.com/hybridgroup/gobot/blob/release/platforms/sphero/ollie/README.md
 https://github.com/hybridgroup/gobot/blob/release/platforms/sphero/sprkplus/README.md
 */
-package sphero // import "gobot.io/x/gobot/v2/drivers/ble/sphero"
+package sphero

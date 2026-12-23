@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -42,17 +41,17 @@ func main() {
 				fmt.Println(err)
 			}
 		})
-		_ = button.On(gpio.ButtonPush, func(data interface{}) {
+		_ = button.On(gpio.ButtonPush, func(data any) {
 			if err := led2.On(); err != nil {
 				fmt.Println(err)
 			}
 		})
-		_ = button.On(gpio.ButtonRelease, func(data interface{}) {
+		_ = button.On(gpio.ButtonRelease, func(data any) {
 			if err := led2.Off(); err != nil {
 				fmt.Println(err)
 			}
 		})
-		_ = sensor.On(aio.Data, func(data interface{}) {
+		_ = sensor.On(aio.Data, func(data any) {
 			fmt.Println("sensor", data)
 		})
 	}

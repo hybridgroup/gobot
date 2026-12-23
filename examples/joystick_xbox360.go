@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -18,40 +17,40 @@ func main() {
 	stick := joystick.NewDriver(joystickAdaptor, joystick.Xbox360)
 
 	work := func() {
-		_ = stick.On(joystick.APress, func(data interface{}) {
+		_ = stick.On(joystick.APress, func(data any) {
 			fmt.Println("a_press")
 		})
-		_ = stick.On(joystick.ARelease, func(data interface{}) {
+		_ = stick.On(joystick.ARelease, func(data any) {
 			fmt.Println("a_release")
 		})
-		_ = stick.On(joystick.BPress, func(data interface{}) {
+		_ = stick.On(joystick.BPress, func(data any) {
 			fmt.Println("b_press")
 		})
-		_ = stick.On(joystick.BRelease, func(data interface{}) {
+		_ = stick.On(joystick.BRelease, func(data any) {
 			fmt.Println("b_release")
 		})
-		_ = stick.On(joystick.UpPress, func(data interface{}) {
+		_ = stick.On(joystick.UpPress, func(data any) {
 			fmt.Println("up", data)
 		})
-		_ = stick.On(joystick.DownPress, func(data interface{}) {
+		_ = stick.On(joystick.DownPress, func(data any) {
 			fmt.Println("down", data)
 		})
-		_ = stick.On(joystick.LeftPress, func(data interface{}) {
+		_ = stick.On(joystick.LeftPress, func(data any) {
 			fmt.Println("left", data)
 		})
-		_ = stick.On(joystick.RightPress, func(data interface{}) {
+		_ = stick.On(joystick.RightPress, func(data any) {
 			fmt.Println("right", data)
 		})
-		_ = stick.On(joystick.LeftX, func(data interface{}) {
+		_ = stick.On(joystick.LeftX, func(data any) {
 			fmt.Println("left_x", data)
 		})
-		_ = stick.On(joystick.LeftY, func(data interface{}) {
+		_ = stick.On(joystick.LeftY, func(data any) {
 			fmt.Println("left_y", data)
 		})
-		_ = stick.On(joystick.RightX, func(data interface{}) {
+		_ = stick.On(joystick.RightX, func(data any) {
 			fmt.Println("right_x", data)
 		})
-		_ = stick.On(joystick.RightY, func(data interface{}) {
+		_ = stick.On(joystick.RightY, func(data any) {
 			fmt.Println("right_y", data)
 		})
 	}
