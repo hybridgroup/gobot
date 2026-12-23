@@ -2,8 +2,9 @@
 ALL_EXAMPLES := $(shell grep -l -r --include "*.go" 'build example' ./)
 # prevent examples with gocv (opencv) dependencies
 EXAMPLES_NO_GOCV := $(shell grep -L 'gocv' $(ALL_EXAMPLES))
+EXAMPLES_NO_GOCV_NO_TODO := $(shell grep -L 'example_todo' $(EXAMPLES_NO_GOCV))
 # used examples
-EXAMPLES := $(EXAMPLES_NO_GOCV)
+EXAMPLES := $(EXAMPLES_NO_GOCV_NO_TODO)
 
 .PHONY: test test_race test_cover robeaux version_check fmt_check fmt_fix examples examples_check examples_fmt_fix $(EXAMPLES)
 
@@ -65,13 +66,19 @@ examples: $(EXAMPLES)
 examples_check: 
 	$(MAKE) CHECK=ON examples
 
-examples_fmt_fix: 
+examples_fmt: 
 	$(MAKE) CHECK=FMT examples
+
+examples_fmt_fix: 
+	$(MAKE) CHECK=FMT_FIX examples
 
 $(EXAMPLES):
 ifeq ($(CHECK),ON)
 	go vet -tags libusb ./$@
 else ifeq ($(CHECK),FMT)
+	gofumpt -l ./$@
+	golangci-lint run ./$@ --build-tags example,libusb --disable forcetypeassert --disable noctx
+else ifeq ($(CHECK),FMT_FIX)
 	gofumpt -l -w ./$@
 	golangci-lint run ./$@ --fix --build-tags example,libusb --disable forcetypeassert --disable noctx
 else

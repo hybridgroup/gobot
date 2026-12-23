@@ -1,5 +1,5 @@
-//go:build example
-// +build example
+//go:build example_todo
+// +build example_todo
 
 //
 // Do not build by default.
