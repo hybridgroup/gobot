@@ -49,12 +49,12 @@ func TestManagerRobot(t *testing.T) {
 	g := initTestManager()
 	assert.Equal(t, "Robot1", g.Robot("Robot1").Name)
 	assert.Equal(t, (*Robot)(nil), g.Robot("Robot4"))
-	assert.Equal(t, (Device)(nil), g.Robot("Robot4").Device("Device1"))
-	assert.Equal(t, (Connection)(nil), g.Robot("Robot4").Connection("Connection1"))
-	assert.Equal(t, (Device)(nil), g.Robot("Robot1").Device("Device4"))
+	assert.Equal(t, Device(nil), g.Robot("Robot4").Device("Device1"))
+	assert.Equal(t, Connection(nil), g.Robot("Robot4").Connection("Connection1"))
+	assert.Equal(t, Device(nil), g.Robot("Robot1").Device("Device4"))
 	assert.Equal(t, "Device1", g.Robot("Robot1").Device("Device1").Name())
 	assert.Equal(t, 3, g.Robot("Robot1").Devices().Len())
-	assert.Equal(t, (Connection)(nil), g.Robot("Robot1").Connection("Connection4"))
+	assert.Equal(t, Connection(nil), g.Robot("Robot1").Connection("Connection4"))
 	assert.Equal(t, 3, g.Robot("Robot1").Connections().Len())
 }
 

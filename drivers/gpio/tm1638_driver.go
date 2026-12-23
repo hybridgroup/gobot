@@ -101,7 +101,7 @@ func (d *TM1638Driver) SendChar(pos byte, data byte, dot bool) error {
 	if dot {
 		dotData = TM1638DispCtrl
 	}
-	return d.sendData(pos<<1, data|(dotData))
+	return d.sendData(pos<<1, data|dotData)
 }
 
 // AddFonts adds new custom fonts or modify the representation of existing ones

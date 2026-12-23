@@ -322,7 +322,7 @@ func (d *BMP280Driver) calculatePress(rawPress int32, tFine int32) float32 {
 	var2 = var2 + (int64(d.calCoeffs.p4) << 35)
 	var1 = (var1 * var1 * int64(d.calCoeffs.p3) >> 8) +
 		((var1 * int64(d.calCoeffs.p2)) << 12)
-	var1 = ((int64(1) << 47) + var1) * (int64(d.calCoeffs.p1)) >> 33
+	var1 = ((int64(1) << 47) + var1) * int64(d.calCoeffs.p1) >> 33
 
 	if var1 == 0 {
 		return 0 // avoid exception caused by division by zero

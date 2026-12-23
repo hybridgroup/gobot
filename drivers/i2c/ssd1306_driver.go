@@ -296,7 +296,7 @@ func (d *SSD1306Driver) Init() error {
 		return err
 	}
 
-	return d.commands([]byte{ssd1306PageAddr, 0, (byte(d.buffer.height / d.pageSize)) - 1})
+	return d.commands([]byte{ssd1306PageAddr, 0, byte(d.buffer.height/d.pageSize) - 1})
 }
 
 // On turns on the display.
