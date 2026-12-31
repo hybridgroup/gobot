@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -26,13 +25,13 @@ func main() {
 	a.Start()
 
 	manager.AddCommand("custom_gobot_command",
-		func(params map[string]interface{}) interface{} {
+		func(params map[string]any) any {
 			return "This command is attached to the mcp!"
 		})
 
 	hello := manager.AddRobot(gobot.NewRobot("hello"))
 
-	hello.AddCommand("hi_there", func(params map[string]interface{}) interface{} {
+	hello.AddCommand("hi_there", func(params map[string]any) any {
 		return fmt.Sprintf("This command is attached to the robot %v", hello.Name)
 	})
 

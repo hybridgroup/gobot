@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -27,19 +26,19 @@ func main() {
 	wiichuck := i2c.NewWiichuckDriver(firmataAdaptor)
 
 	work := func() {
-		_ = wiichuck.On(wiichuck.Event("joystick"), func(data interface{}) {
+		_ = wiichuck.On(wiichuck.Event("joystick"), func(data any) {
 			fmt.Println("joystick", data)
 		})
 
-		_ = wiichuck.On(wiichuck.Event("c"), func(data interface{}) {
+		_ = wiichuck.On(wiichuck.Event("c"), func(data any) {
 			fmt.Println("c")
 		})
 
-		_ = wiichuck.On(wiichuck.Event("z"), func(data interface{}) {
+		_ = wiichuck.On(wiichuck.Event("z"), func(data any) {
 			fmt.Println("z")
 		})
 
-		_ = wiichuck.On(wiichuck.Event("error"), func(data interface{}) {
+		_ = wiichuck.On(wiichuck.Event("error"), func(data any) {
 			fmt.Println("Wiichuck error:", data)
 		})
 	}

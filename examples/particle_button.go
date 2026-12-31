@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -28,13 +27,13 @@ func main() {
 	button := gpio.NewButtonDriver(core, "D5")
 
 	work := func() {
-		_ = button.On(button.Event("push"), func(data interface{}) {
+		_ = button.On(button.Event("push"), func(data any) {
 			if err := led.On(); err != nil {
 				fmt.Println(err)
 			}
 		})
 
-		_ = button.On(button.Event("release"), func(data interface{}) {
+		_ = button.On(button.Event("release"), func(data any) {
 			if err := led.Off(); err != nil {
 				fmt.Println(err)
 			}

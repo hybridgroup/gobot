@@ -77,7 +77,7 @@ type Adafruit2348Driver struct {
 func NewAdafruit2348Driver(c Connector, options ...func(Config)) *Adafruit2348Driver {
 	var dc []adafruit2348DCMotor
 	var st []adafruit2348StepperMotor
-	for i := 0; i < 4; i++ {
+	for i := range 4 {
 		switch i {
 		case 0:
 			dc = append(dc, adafruit2348DCMotor{pwmPin: 8, in1Pin: 10, in2Pin: 9})
@@ -282,11 +282,11 @@ func (d *Adafruit2348Driver) oneStep(motor int, dir Adafruit2348Direction, style
 	d.stepperMotors[motor].currentStep %= adafruit2348StepperMicrosteps * 4
 
 	// only really used for microstepping, otherwise always on!
-	//nolint:gosec // TODO: fix later
+
 	if err := d.SetPWM(int(d.stepperMotors[motor].pwmPinA), 0, uint16(pwmA*16)); err != nil {
 		return 0, err
 	}
-	//nolint:gosec // TODO: fix later
+
 	if err := d.SetPWM(int(d.stepperMotors[motor].pwmPinB), 0, uint16(pwmB*16)); err != nil {
 		return 0, err
 	}

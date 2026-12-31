@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -31,7 +30,7 @@ func main() {
 			oled.Clear()
 			if stage {
 				for x := 0; x < width; x += 5 {
-					for y := 0; y < height; y++ {
+					for y := range height {
 						oled.Set(x, y, 1)
 					}
 				}

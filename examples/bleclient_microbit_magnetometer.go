@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -40,7 +39,7 @@ func main() {
 	ubit := microbit.NewMagnetometerDriver(bleAdaptor)
 
 	work := func() {
-		_ = ubit.On(microbit.MagnetometerEvent, func(data interface{}) {
+		_ = ubit.On(microbit.MagnetometerEvent, func(data any) {
 			fmt.Println("Magnetometer", data)
 		})
 	}

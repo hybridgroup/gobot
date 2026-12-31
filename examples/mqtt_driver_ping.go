@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -30,11 +29,11 @@ func main() {
 	helloDriver := mqtt.NewDriver(mqttAdaptor, "hello")
 
 	work := func() {
-		_ = helloDriver.On(mqtt.Data, func(data interface{}) {
+		_ = helloDriver.On(mqtt.Data, func(data any) {
 			fmt.Println("hello")
 		})
 
-		_ = holaDriver.On(mqtt.Data, func(data interface{}) {
+		_ = holaDriver.On(mqtt.Data, func(data any) {
 			fmt.Println("hola")
 		})
 

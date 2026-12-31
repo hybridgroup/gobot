@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -19,7 +18,7 @@ func main() {
 
 	api.NewAPI(gbot).Start()
 
-	gbot.AddCommand("echo", func(params map[string]interface{}) interface{} {
+	gbot.AddCommand("echo", func(params map[string]any) any {
 		return params["a"]
 	})
 
@@ -37,7 +36,7 @@ func main() {
 		work,
 	)
 
-	r.AddCommand("hello", func(params map[string]interface{}) interface{} {
+	r.AddCommand("hello", func(params map[string]any) any {
 		return fmt.Sprintf("Hello, %v!", params["greeting"])
 	})
 
@@ -96,7 +95,7 @@ func NewPingDriver(adaptor *loopbackAdaptor, pin string) *pingDriver {
 
 	t.AddEvent("ping")
 
-	t.AddCommand("ping", func(params map[string]interface{}) interface{} {
+	t.AddCommand("ping", func(params map[string]any) any {
 		return t.Ping()
 	})
 

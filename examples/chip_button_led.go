@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -20,13 +19,13 @@ func main() {
 	led := gpio.NewLedDriver(chipAdaptor, "XIO-P7")
 
 	work := func() {
-		_ = button.On(gpio.ButtonPush, func(data interface{}) {
+		_ = button.On(gpio.ButtonPush, func(data any) {
 			if err := led.On(); err != nil {
 				fmt.Println(err)
 			}
 		})
 
-		_ = button.On(gpio.ButtonRelease, func(data interface{}) {
+		_ = button.On(gpio.ButtonRelease, func(data any) {
 			if err := led.Off(); err != nil {
 				fmt.Println(err)
 			}
