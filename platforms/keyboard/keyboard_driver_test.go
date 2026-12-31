@@ -25,7 +25,7 @@ func initTestKeyboardDriver() *Driver {
 
 func TestKeyboardDriver(t *testing.T) {
 	d := initTestKeyboardDriver()
-	assert.Equal(t, (gobot.Connection)(nil), d.Connection())
+	assert.Equal(t, gobot.Connection(nil), d.Connection())
 }
 
 func TestKeyboardDriverName(t *testing.T) {

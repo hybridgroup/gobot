@@ -26,7 +26,7 @@ type Driver struct {
 	interval   time.Duration
 }
 
-type MavlinkInterface interface{}
+type MavlinkInterface any
 
 // NewDriver creates a new mavlink driver.
 //

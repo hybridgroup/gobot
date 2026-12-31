@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -20,7 +19,7 @@ func main() {
 	sensor := aio.NewGrovePiezoVibrationSensorDriver(board, "0", aio.WithSensorCyclicRead(500*time.Millisecond))
 
 	work := func() {
-		_ = sensor.On(aio.Vibration, func(data interface{}) {
+		_ = sensor.On(aio.Vibration, func(data any) {
 			fmt.Println("got one!")
 		})
 	}

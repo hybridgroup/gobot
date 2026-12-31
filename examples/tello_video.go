@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -35,7 +34,7 @@ func main() {
 	}
 
 	work := func() {
-		_ = drone.On(tello.ConnectedEvent, func(data interface{}) {
+		_ = drone.On(tello.ConnectedEvent, func(data any) {
 			fmt.Println("Connected")
 			if err := drone.StartVideo(); err != nil {
 				fmt.Println(err)
@@ -50,7 +49,7 @@ func main() {
 			})
 		})
 
-		_ = drone.On(tello.VideoFrameEvent, func(data interface{}) {
+		_ = drone.On(tello.VideoFrameEvent, func(data any) {
 			pkt := data.([]byte)
 			if _, err := mplayerIn.Write(pkt); err != nil {
 				fmt.Println(err)

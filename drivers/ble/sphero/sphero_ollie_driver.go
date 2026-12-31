@@ -144,7 +144,6 @@ func (d *OllieDriver) SetRGB(r uint8, g uint8, b uint8) {
 
 // Roll tells the Ollie to roll
 func (d *OllieDriver) Roll(speed uint8, heading uint16) {
-	//nolint:gosec // TODO: fix later
 	d.sendCraftPacket([]uint8{speed, uint8(heading >> 8), uint8(heading & 0xFF), 0x01}, 0x02, 0x30)
 }
 

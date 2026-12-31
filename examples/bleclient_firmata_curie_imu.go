@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -28,21 +27,21 @@ import (
 )
 
 func main() {
-	var bleAdaptor interface{} = firmata.NewBLEAdaptor(os.Args[1])
+	var bleAdaptor any = firmata.NewBLEAdaptor(os.Args[1])
 	firmataAdaptor := bleAdaptor.(*firmata.Adaptor)
 	led := gpio.NewLedDriver(firmataAdaptor, "13")
 	imu := curie.NewIMUDriver(firmataAdaptor)
 
 	work := func() {
-		_ = imu.On("Accelerometer", func(data interface{}) {
+		_ = imu.On("Accelerometer", func(data any) {
 			log.Println("Accelerometer", data)
 		})
 
-		_ = imu.On("Gyroscope", func(data interface{}) {
+		_ = imu.On("Gyroscope", func(data any) {
 			log.Println("Gyroscope", data)
 		})
 
-		_ = imu.On("Temperature", func(data interface{}) {
+		_ = imu.On("Temperature", func(data any) {
 			log.Println("Temperature", data)
 		})
 

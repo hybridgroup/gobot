@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -34,7 +33,7 @@ func main() {
 			[]gobot.Device{spheroDriver},
 			work,
 		)
-		robot.AddCommand("turn_blue", func(params map[string]interface{}) interface{} {
+		robot.AddCommand("turn_blue", func(params map[string]any) any {
 			spheroDriver.SetRGB(uint8(0), uint8(0), uint8(255))
 			return nil
 		})

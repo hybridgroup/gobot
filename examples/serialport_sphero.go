@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -24,11 +23,11 @@ func main() {
 	work := func() {
 		spheroDriver.SetDataStreaming(spherocommon.DefaultDataStreamingConfig())
 
-		_ = spheroDriver.On(spherocommon.CollisionEvent, func(data interface{}) {
+		_ = spheroDriver.On(spherocommon.CollisionEvent, func(data any) {
 			fmt.Printf("Collision! %+v\n", data)
 		})
 
-		_ = spheroDriver.On(spherocommon.SensorDataEvent, func(data interface{}) {
+		_ = spheroDriver.On(spherocommon.SensorDataEvent, func(data any) {
 			fmt.Printf("Streaming Data! %+v\n", data)
 		})
 

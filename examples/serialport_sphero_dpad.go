@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -28,7 +27,7 @@ func main() {
 		[]gobot.Device{ball},
 	)
 
-	robot.AddCommand("move", func(params map[string]interface{}) interface{} {
+	robot.AddCommand("move", func(params map[string]any) any {
 		direction := params["direction"].(string)
 
 		switch direction {

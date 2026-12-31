@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -27,7 +26,7 @@ func main() {
 	calibrating := false
 
 	work := func() {
-		_ = keys.On(keyboard.Key, func(data interface{}) {
+		_ = keys.On(keyboard.Key, func(data any) {
 			key := data.(keyboard.KeyEvent)
 
 			switch key.Key {

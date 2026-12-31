@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -29,7 +28,7 @@ func main() {
 	ball := sphero.NewSPRKPlusDriver(bleAdaptor)
 
 	work := func() {
-		_ = ball.On("collision", func(data interface{}) {
+		_ = ball.On("collision", func(data any) {
 			fmt.Printf("collision detected = %+v \n", data)
 			ball.SetRGB(255, 0, 0)
 		})
