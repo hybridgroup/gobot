@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -26,7 +25,7 @@ func NewSwarmBot(port string) *gobot.Robot {
 	work := func() {
 		spheroDriver.Stop()
 
-		_ = spheroDriver.On(spherocommon.CollisionEvent, func(data interface{}) {
+		_ = spheroDriver.On(spherocommon.CollisionEvent, func(data any) {
 			fmt.Println("Collision Detected!")
 		})
 

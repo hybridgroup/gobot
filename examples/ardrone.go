@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -18,7 +17,7 @@ func main() {
 	drone := ardrone.NewDriver(ardroneAdaptor)
 
 	work := func() {
-		_ = drone.On(ardrone.Flying, func(data interface{}) {
+		_ = drone.On(ardrone.Flying, func(data any) {
 			gobot.After(3*time.Second, func() {
 				drone.Land()
 			})

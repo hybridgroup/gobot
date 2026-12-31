@@ -65,13 +65,19 @@ examples: $(EXAMPLES)
 examples_check: 
 	$(MAKE) CHECK=ON examples
 
-examples_fmt_fix: 
+examples_fmt: 
 	$(MAKE) CHECK=FMT examples
+
+examples_fmt_fix: 
+	$(MAKE) CHECK=FMT_FIX examples
 
 $(EXAMPLES):
 ifeq ($(CHECK),ON)
 	go vet -tags libusb ./$@
 else ifeq ($(CHECK),FMT)
+	gofumpt -l ./$@
+	golangci-lint run ./$@ --build-tags example,libusb --disable forcetypeassert --disable noctx
+else ifeq ($(CHECK),FMT_FIX)
 	gofumpt -l -w ./$@
 	golangci-lint run ./$@ --fix --build-tags example,libusb --disable forcetypeassert --disable noctx
 else

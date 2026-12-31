@@ -61,8 +61,8 @@ func (a *Adaptor) Name() string {
 	return a.cfg.name
 }
 
-// SetName sets the adaptors name
 // Deprecated: Please use option [serialport.WithName] instead.
+// SetName sets the adaptors name
 func (a *Adaptor) SetName(n string) {
 	WithName(n).apply(a.cfg)
 }

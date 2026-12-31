@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -24,7 +23,7 @@ func main() {
 	pebbleDriver := pebble.NewDriver(pebbleAdaptor)
 
 	work := func() {
-		_ = pebbleDriver.On(pebbleDriver.Event("accel"), func(data interface{}) {
+		_ = pebbleDriver.On(pebbleDriver.Event("accel"), func(data any) {
 			fmt.Println(data.(string))
 		})
 	}

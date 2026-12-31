@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -22,7 +21,7 @@ func main() {
 	led := gpio.NewLedDriver(e, "3")
 
 	work := func() {
-		_ = sensor.On(aio.Data, func(data interface{}) {
+		_ = sensor.On(aio.Data, func(data any) {
 			brightness := uint8(
 				gobot.ToScale(gobot.FromScale(float64(data.(int)), 0, 4096), 0, 255),
 			)

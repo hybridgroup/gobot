@@ -62,26 +62,26 @@ func NewPCA9685Driver(c Connector, options ...func(Config)) *PCA9685Driver {
 	}
 
 	//nolint:forcetypeassert // ok here
-	d.AddCommand("PwmWrite", func(params map[string]interface{}) interface{} {
+	d.AddCommand("PwmWrite", func(params map[string]any) any {
 		pin := params["pin"].(string)
 		val, _ := strconv.Atoi(params["val"].(string))
 		return d.PwmWrite(pin, byte(val))
 	})
 	//nolint:forcetypeassert // ok here
-	d.AddCommand("ServoWrite", func(params map[string]interface{}) interface{} {
+	d.AddCommand("ServoWrite", func(params map[string]any) any {
 		pin := params["pin"].(string)
 		val, _ := strconv.Atoi(params["val"].(string))
 		return d.ServoWrite(pin, byte(val))
 	})
 	//nolint:forcetypeassert // ok here
-	d.AddCommand("SetPWM", func(params map[string]interface{}) interface{} {
+	d.AddCommand("SetPWM", func(params map[string]any) any {
 		channel, _ := strconv.Atoi(params["channel"].(string))
 		on, _ := strconv.Atoi(params["on"].(string))
 		off, _ := strconv.Atoi(params["off"].(string))
 		return d.SetPWM(channel, uint16(on), uint16(off)) //nolint:gosec // TODO: fix later
 	})
 	//nolint:forcetypeassert // ok here
-	d.AddCommand("SetPWMFreq", func(params map[string]interface{}) interface{} {
+	d.AddCommand("SetPWMFreq", func(params map[string]any) any {
 		freq, _ := strconv.ParseFloat(params["freq"].(string), 32)
 		return d.SetPWMFreq(float32(freq))
 	})

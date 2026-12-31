@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 // Do not build by default.
 
@@ -34,13 +33,13 @@ func main() {
 	}
 
 	work := func() {
-		if err := button.On(gpio.Error, func(err interface{}) {
+		if err := button.On(gpio.Error, func(err any) {
 			fmt.Println("an error occurred:", err)
 		}); err != nil {
 			panic(err)
 		}
 
-		if err := button.On(gpio.ButtonPush, func(interface{}) {
+		if err := button.On(gpio.ButtonPush, func(any) {
 			fmt.Println("button pressed")
 			if err := led.On(); err != nil {
 				fmt.Println(err)
@@ -49,7 +48,7 @@ func main() {
 			panic(err)
 		}
 
-		if err := button.On(gpio.ButtonRelease, func(interface{}) {
+		if err := button.On(gpio.ButtonRelease, func(any) {
 			fmt.Println("button released")
 			if err := led.Off(); err != nil {
 				fmt.Println(err)

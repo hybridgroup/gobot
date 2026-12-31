@@ -43,4 +43,4 @@ Example:
 For more information refer to the ardrone README:
 https://github.com/hybridgroup/gobot/blob/release/platforms/parrot/ardrone/README.md
 */
-package ardrone // import "gobot.io/x/gobot/v2/platforms/parrot/ardrone"
+package ardrone

@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -30,7 +29,7 @@ func main() {
 	// this is mandatory for systems with defunct edge detection, although the "cdev" is used with an newer Kernel
 	// keep in mind, that this cause more inaccurate measurements
 	const pollEdgeDetection = true
-	opts := []interface{}{}
+	opts := []any{}
 	if pollEdgeDetection {
 		opts = append(opts, gpio.WithHCSR04UseEdgePolling())
 	}

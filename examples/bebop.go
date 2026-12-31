@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -19,7 +18,7 @@ func main() {
 	drone := bebop.NewDriver(bebopAdaptor)
 
 	work := func() {
-		_ = drone.On(bebop.Flying, func(data interface{}) {
+		_ = drone.On(bebop.Flying, func(data any) {
 			gobot.After(10*time.Second, func() {
 				if err := drone.Land(); err != nil {
 					fmt.Println(err)

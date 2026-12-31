@@ -1,5 +1,4 @@
 //go:build example
-// +build example
 
 //
 // Do not build by default.
@@ -18,7 +17,7 @@ func main() {
 	l := leap.NewDriver(leapMotionAdaptor)
 
 	work := func() {
-		_ = l.On(leap.MessageEvent, func(data interface{}) {
+		_ = l.On(leap.MessageEvent, func(data any) {
 			fmt.Println(data.(leap.Frame))
 		})
 	}
